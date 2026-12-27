@@ -4,6 +4,12 @@ When the panel can read Traefik's API (`TRAEFIK_API_URL` set), it adds live oper
 
 ## Runtime explorer
 
+<Shot
+  name="runtime"
+  alt="Runtime explorer showing live Traefik HTTP routers, services, middlewares, and certificates"
+  caption="Read-only live Traefik runtime explorer across HTTP, TCP, UDP, middlewares, and certificates."
+/>
+
 Browse Traefik's **live runtime state** — HTTP/TCP/UDP routers and services, middlewares, entrypoints, and (on Traefik v3.7+) loaded certificates with expiry. It reflects everything Traefik currently has, regardless of which provider produced it, so you can see how the panel's generated config landed alongside anything from other providers.
 
 > The explorer is read-only for routes from other providers. The panel only *manages* HTTP services it created; TCP/UDP routers from other providers are shown but not editable here.

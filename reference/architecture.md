@@ -2,6 +2,8 @@
 
 A high-level look at how the pieces fit together.
 
+<ArchitectureOverview />
+
 ## Components
 
 - **Admin panel** — a Next.js (App Router, TypeScript) application. Server routes generate Traefik config and handle forward-auth; the UI is React + shadcn/ui + Tailwind, with `next-themes` for dark mode.
@@ -33,13 +35,7 @@ The forward-auth address and cert-trigger callbacks use `PANEL_INTERNAL_URL` whe
 
 ## Managed static-config lifecycle
 
-```
- panel  ──GET /api/traefik/static-config──▶  wrapper (in Traefik container)
-   ▲                                              │ writes traefik.yml
-   │  GET /api/traefik/managed/secrets-env        │ sources env, starts traefik
-   │  (internal only)                             ▼
-   └──────────────────────────────────────  Traefik  (restarted on change)
-```
+<ManagedSecretsFlow />
 
 - The panel builds `traefik.yml` from the managed config stored in `app_config` (entrypoints + ACME resolvers + fixed sane defaults: API, Prometheus metrics, the HTTP provider).
 - The wrapper polls the static-config and credentials endpoints (~30s), and **restarts Traefik** when either changes (static config can't be hot-reloaded).

@@ -8,6 +8,14 @@ Run just the panel and its database with Docker (no need to clone the source) â€
 
 ## 1. Add the panel as an HTTP provider
 
+The **Traefik Config** page in the top navigation generates ready-to-copy `traefik.yml` and `docker-compose.yml` snippets from your current settings.
+
+<Shot
+  name="traefik-config"
+  alt="Traefik Configuration setup page with copyable traefik.yml and docker-compose.yml snippets"
+  caption="Built-in setup helper with copyable traefik.yml and docker-compose.yml snippets."
+/>
+
 Point Traefik at the panel's dynamic-config endpoint. In Traefik's static configuration:
 
 ```yaml

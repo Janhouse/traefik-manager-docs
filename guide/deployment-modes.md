@@ -2,6 +2,8 @@
 
 The panel runs in one of two modes. They share the same UI and the same dynamic-configuration engine; the difference is **who owns Traefik's static configuration**.
 
+<DeploymentModes />
+
 ## At a glance
 
 | | Externally-managed (default) | Fully-managed bundle |

@@ -2,6 +2,12 @@
 
 The **Configuration** page holds settings that apply across the whole panel, plus — in managed mode — the editors for Traefik's static configuration.
 
+<Shot
+  name="config"
+  alt="Global configuration page with admin panel domain, default entrypoints, and global middlewares"
+  caption="Global settings: admin panel domain, default service duration, default entrypoints, and global middlewares."
+/>
+
 ## Panel & defaults
 
 - **Admin Panel Domain** — the hostname Traefik uses to reach the panel for forward-auth and certificate-trigger callbacks. Set it to something Traefik can resolve.
@@ -18,6 +24,12 @@ Middlewares applied to **every** service, in order, before any service-specific 
 ## Managed Traefik (managed mode only)
 
 When `TRAEFIK_MANAGED=true`, a fourth section appears where the panel owns the **static** config. Saving here rewrites `traefik.yml`; the bundled wrapper restarts Traefik on its next poll.
+
+<Shot
+  name="config-managed"
+  alt="Managed Traefik static configuration editor with entrypoints, ACME resolvers, and encrypted DNS credentials"
+  caption="Managed Traefik section: edit entrypoints, ACME certificate resolvers, and write-only encrypted DNS credentials."
+/>
 
 ### Entrypoints
 

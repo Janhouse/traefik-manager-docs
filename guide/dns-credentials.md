@@ -12,6 +12,8 @@ In a resolver's **DNS challenge** settings, choose your provider from the list a
 
 ## Write-only and encrypted at rest
 
+<ManagedSecretsFlow />
+
 This is the important part:
 
 - You can **set** or **replace** a credential through the web, but its value is **never returned**. Existing credentials show only as "set"; the API and UI only ever expose credential **names**.

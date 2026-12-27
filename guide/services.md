@@ -2,6 +2,12 @@
 
 A **service** is one thing you expose through Traefik: a hostname (and optional path/header rules) that routes to a backend at some IP and port.
 
+<Shot
+  name="services"
+  alt="Services list spanning multiple base domains with traffic histograms, reachability chips, and auth badges"
+  caption="Services list across multiple base domains showing reachability, 1-hour traffic histograms, and authentication indicators."
+/>
+
 ## Creating a service
 
 Each service has:
@@ -14,6 +20,12 @@ Each service has:
 - **Lifecycle** — enabled/disabled and an optional auto-disable timer.
 
 ## The rule builder
+
+<Shot
+  name="service-edit"
+  alt="Service editor with domain selector, visual match rule builder, and entrypoint picker"
+  caption="Service editor: select any configured base domain, compose match rules visually, and pick entrypoints."
+/>
 
 Routing rules are composed visually rather than written as Traefik rule strings. The first rule is usually a **Host** rule, built from a managed [domain](/guide/domains-and-certificates) (pick the domain + subdomain, or apex) or a custom hostname. You then refine with additional matchers:
 

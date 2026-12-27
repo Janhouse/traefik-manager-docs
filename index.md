@@ -39,3 +39,11 @@ features:
     title: Runtime & metrics
     details: Browse the live Traefik runtime, watch per-service traffic, and catch route conflicts before they bite.
 ---
+
+<div style="max-width: 1152px; margin: 28px auto 0; padding: 0 24px;">
+  <Shot
+    name="dashboard"
+    alt="Traefik Proxy Admin dashboard showing multi-domain services, reachability, and live Traefik runtime"
+    caption="Dashboard overview: service health across multiple base domains alongside live Traefik runtime stats."
+  />
+</div>

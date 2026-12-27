@@ -2,6 +2,12 @@
 
 **Traefik Proxy Admin** is a web panel for managing a [Traefik](https://traefik.io/) reverse proxy. Instead of hand-editing YAML or sprinkling labels across containers, you describe your services, routing rules, domains, certificates and authentication in a UI, and the panel produces Traefik's configuration for you.
 
+<Shot
+  name="dashboard"
+  alt="Dashboard showing service stats, multi-domain health feed, and connected Traefik runtime summary"
+  caption="The Dashboard: live service health across multiple base domains alongside connected Traefik runtime stats."
+/>
+
 ## The problem it solves
 
 Traefik is configured from two places:
@@ -13,18 +19,7 @@ Editing these by hand is error-prone, and there's no built-in UI for "expose thi
 
 ## How it works
 
-```
-┌─────────────────┐      ┌──────────────┐         ┌─────────────────┐
-│   Admin panel   │─────▶│  PostgreSQL  │         │     Traefik     │
-│   (Next.js)     │      │  (services,  │         │   reverse proxy │
-│                 │      │   domains,   │         └────────┬────────┘
-│  GET /api/      │◀─────────  sessions,│   polls          │ routes
-│  traefik/config │      │   config)    │   HTTP provider   ▼
-└─────────────────┘      └──────────────┘         ┌─────────────────┐
-        ▲                                          │ Target services │
-        │  forward-auth (/api/auth/verify)         │  (HTTP/HTTPS)   │
-        └──────────────────────────────────────────└─────────────────┘
-```
+<ArchitectureOverview />
 
 1. You manage everything in the panel; it persists to **PostgreSQL**.
 2. Traefik polls the panel's HTTP provider endpoint, `GET /api/traefik/config`, and applies the generated routers / services / middlewares.
